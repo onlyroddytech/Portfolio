@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+/* Roddy brand colours: use as bg-ink, text-brand, border-brand and so on. */
+@theme {
+  --color-ink: #000000;
+  --color-brand: #3b82f6;
+  --color-brand-soft: #93c5fd;
+  /* The hero's neon cyan, same as the canvas. */
+  --color-neon: #22d3ee;
+
+  --animate-blink: blink 1.1s steps(1) infinite;
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  --font-sans: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-ink);
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: white;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* clip (not hidden) so the sticky sections keep working */
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-brand) 55%, transparent);
+    color: white;
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-brand-soft);
+    outline-offset: 4px;
+  }
+}
+
+/* Small uppercase mono labels used across the HUD. */
+@utility hud-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/*
+ * Range sliders in the "Customize" views. The input is see-through; the line
+ * and its lit part are drawn behind it (RangeControl), so only the handle
+ * shows: a square outlined in cyan that fills in while held.
+ */
+@layer components {
+  .range-input {
+    appearance: none;
+    -webkit-appearance: none;
+    margin: 0;
+    width: 100%;
+    background: transparent;
+    cursor: grab;
+  }
+  .range-input:active {
+    cursor: grabbing;
+  }
+  .range-input::-webkit-slider-runnable-track {
+    height: 100%;
+    background: transparent;
+  }
+  .range-input::-moz-range-track {
+    background: transparent;
+  }
+  .range-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    width: 1.25rem;
+    height: 1.25rem;
+    /* Centred on the 2rem-tall input. */
+    margin-top: 0.375rem;
+    background-color: var(--color-ink);
+    border: 1.5px solid var(--color-neon);
+    transition: background-color 150ms;
+  }
+  .range-input::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 0;
+    background-color: var(--color-ink);
+    border: 1.5px solid var(--color-neon);
+    transition: background-color 150ms;
+  }
+  .range-input:hover::-webkit-slider-thumb,
+  .range-input:active::-webkit-slider-thumb {
+    background-color: var(--color-neon);
+  }
+  .range-input:hover::-moz-range-thumb,
+  .range-input:active::-moz-range-thumb {
+    background-color: var(--color-neon);
+  }
+}
+
+/* The two text sizes every section shares, so they always match. */
+
+/* Section headings: "Become a tester", "Engineering, AI & Systems". */
+@utility text-heading {
+  font-size: clamp(2.5rem, 5.5vw, 5.5rem);
+  line-height: 0.95;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  /* Even lines when it wraps: "Learn / with me", not "Learn with / me". */
+  text-wrap: balance;
+}
+
+/* The lines under a heading. */
+@utility text-statement {
+  font-size: clamp(1.5rem, 2.8vw, 2.75rem);
+  line-height: 1.12;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
