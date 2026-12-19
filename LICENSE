@@ -1,0 +1,43 @@
+Copyright (c) 2026 Divine Ofeh. All rights reserved.
+
+This repository holds the source code of Divine Ofeh's portfolio, live at
+https://roddytechgroup.com. It is published so people can read it. It is not
+open source.
+
+YOU MAY
+
+  - read the code on GitHub, and fork it there, as GitHub's Terms of Service
+    allow for public repositories;
+  - run it on your own computer to learn how it works.
+
+YOU MAY NOT, without a licence bought from the CodeStore or written permission
+from Divine Ofeh:
+
+  - publish, host or deploy this site, or any part of it, changed or not;
+  - use its code, design, text, images, logo or brand names in another
+    project, personal or commercial;
+  - sell, sublicense, share or give away the code.
+
+GET A LICENCE
+
+To use this site's code in your own project, buy a Personal or Commercial
+licence on the CodeStore: https://roddytechgroup.com/codestore/
+
+THIRD-PARTY PARTS
+
+Parts made by others keep their own licences:
+
+  - The 3D hand models in public/models/hands/ and scripts/hand-models/ are
+    MIT-licensed, Copyright (c) 2019 Amazon. See the LICENSE.md beside them.
+  - Packages installed through npm, such as React, three.js, Motion, Lenis,
+    Tailwind CSS and the Space Grotesk and JetBrains Mono fonts, are under
+    their own licences.
+
+NO WARRANTY
+
+THE CODE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE CODE OR THE USE OR OTHER DEALINGS IN THE CODE.
